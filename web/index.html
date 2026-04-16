@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hair Style Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Image AI Lab</p>
+        <h1>Hair Style Studio</h1>
+      </div>
+      <div id="status" class="status">Conectando...</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel control">
+        <h2>Makeover IA</h2>
+        <p>Sube un rostro humano y genera hasta 4 opciones de corte desde el mismo prompt.</p>
+
+        <form id="makeoverForm" class="form">
+          <label class="field">
+            <span>Imagen de rostro</span>
+            <input id="imageInput" type="file" accept="image/*" required />
+          </label>
+
+          <label class="field">
+            <span>Objetivo / estilo deseado</span>
+            <textarea id="promptInput" rows="3" placeholder="Ej: look profesional, elegante, fácil de mantener"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Cantidad de versiones</span>
+            <select id="variantsInput">
+              <option value="1">1 versión</option>
+              <option value="2">2 versiones</option>
+              <option value="3">3 versiones</option>
+              <option value="4" selected>4 versiones</option>
+            </select>
+          </label>
+
+          <button id="generateBtn" type="submit">Generar propuestas</button>
+        </form>
+
+        <article id="analysisBox" class="analysis">Aún no hay análisis.</article>
+      </section>
+
+      <section class="panel results">
+        <h2>Resultados</h2>
+        <div id="resultGrid" class="result-grid"></div>
+
+        <h3>Galería reciente</h3>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
